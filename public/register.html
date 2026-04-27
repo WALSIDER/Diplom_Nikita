@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adaptive Web Monitor</title>
+    <script>
+      (() => {
+        const storedMode = localStorage.getItem('adaptive-web-monitor-theme') || 'auto';
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const resolvedTheme = storedMode === 'auto' ? (isDark ? 'dark' : 'light') : storedMode;
+        document.documentElement.dataset.themeMode = storedMode;
+        document.documentElement.dataset.theme = resolvedTheme;
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="register">
+    <div class="page-shell">
+      <header class="topbar card">
+        <a class="brand-lockup" href="/index.html" aria-label="Adaptive Web Monitor">
+          <span class="brand-badge">AWM</span>
+          <div class="brand-copy">
+            <p class="eyebrow">Adaptive Web Monitor</p>
+            <strong>Регистрация</strong>
+            <span>Создание профиля для личного кабинета.</span>
+          </div>
+        </a>
+
+        <nav class="header-nav" aria-label="Разделы сервиса">
+          <a class="nav-button" href="/index.html">Глобальная</a>
+          <a class="nav-button" href="/auth.html?next=%2Fcabinet.html" data-cabinet-link>Личный кабинет</a>
+        </nav>
+
+        <div class="topbar-tools">
+          <div class="theme-dropdown" data-theme-dropdown>
+            <button type="button" class="theme-dropdown-button" data-theme-toggle aria-haspopup="true" aria-expanded="false">
+              <span data-theme-current>Авто</span>
+              <span class="theme-dropdown-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="theme-dropdown-menu" data-theme-menu hidden>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="auto">Авто</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="light">Светлая</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="dark">Тёмная</button>
+            </div>
+          </div>
+          <a class="profile-link" href="/auth.html?next=%2Fprofile.html" data-profile-link aria-label="Профиль" title="Профиль">
+            <span id="profile-avatar" class="profile-avatar">П</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="auth-shell">
+        <section class="card auth-stage">
+          <p class="eyebrow">Профиль</p>
+          <h1>Создание аккаунта</h1>
+          <p class="hero-text">
+            Зарегистрируйте профиль, чтобы собирать собственный набор сайтов и управлять мониторингом из личного кабинета.
+          </p>
+          <div class="hero-actions">
+            <a class="secondary-button" href="/auth.html">Авторизация</a>
+            <a class="secondary-button" href="/index.html">Вернуться в глобальную</a>
+          </div>
+        </section>
+
+        <section class="card auth-card">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Регистрация</p>
+              <h2 id="auth-panel-title">Регистрация</h2>
+            </div>
+            <p id="auth-panel-note" class="panel-note">Прямое создание профиля с подтверждением пароля.</p>
+          </div>
+
+          <div id="auth-status" class="account-summary auth-status-box"></div>
+
+          <form id="auth-form" class="user-form auth-form">
+            <label>
+              <span>Никнейм</span>
+              <input id="auth-nickname" type="text" maxlength="80" placeholder="Например, e1ko" required />
+            </label>
+            <label>
+              <span>Имя</span>
+              <input id="auth-name" type="text" maxlength="80" placeholder="Например, Владислав" required />
+            </label>
+            <label>
+              <span>Почта</span>
+              <input id="auth-email" type="email" maxlength="160" placeholder="you@example.com" required />
+            </label>
+            <label>
+              <span>Пароль</span>
+              <input id="auth-password" type="password" minlength="8" maxlength="160" placeholder="Минимум 8 символов" required />
+            </label>
+            <label>
+              <span>Подтвердите пароль</span>
+              <input id="auth-confirm-password" type="password" minlength="8" maxlength="160" placeholder="Повторите пароль" required />
+            </label>
+            <div class="form-actions">
+              <button id="auth-submit" class="primary-button" type="submit">Создать профиль</button>
+              <span id="auth-message" class="form-message"></span>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

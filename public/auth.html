@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adaptive Web Monitor</title>
+    <script>
+      (() => {
+        const storedMode = localStorage.getItem('adaptive-web-monitor-theme') || 'auto';
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const resolvedTheme = storedMode === 'auto' ? (isDark ? 'dark' : 'light') : storedMode;
+        document.documentElement.dataset.themeMode = storedMode;
+        document.documentElement.dataset.theme = resolvedTheme;
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="auth">
+    <div class="page-shell">
+      <header class="topbar card">
+        <a class="brand-lockup" href="/index.html" aria-label="Adaptive Web Monitor">
+          <span class="brand-badge">AWM</span>
+          <div class="brand-copy">
+            <p class="eyebrow">Adaptive Web Monitor</p>
+            <strong>Авторизация</strong>
+            <span>Вход в личный кабинет пользователя.</span>
+          </div>
+        </a>
+
+        <nav class="header-nav" aria-label="Разделы сервиса">
+          <a class="nav-button" href="/index.html">Глобальная</a>
+          <a class="nav-button" href="/auth.html?next=%2Fcabinet.html" data-cabinet-link>Личный кабинет</a>
+        </nav>
+
+        <div class="topbar-tools">
+          <div class="theme-dropdown" data-theme-dropdown>
+            <button type="button" class="theme-dropdown-button" data-theme-toggle aria-haspopup="true" aria-expanded="false">
+              <span data-theme-current>Авто</span>
+              <span class="theme-dropdown-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="theme-dropdown-menu" data-theme-menu hidden>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="auto">Авто</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="light">Светлая</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="dark">Тёмная</button>
+            </div>
+          </div>
+          <a class="profile-link" href="/auth.html?next=%2Fprofile.html" data-profile-link aria-label="Профиль" title="Профиль">
+            <span id="profile-avatar" class="profile-avatar">П</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="auth-shell">
+        <section class="card auth-stage">
+          <p class="eyebrow">Доступ</p>
+          <h1>Вход в личный кабинет</h1>
+          <p class="hero-text">
+            После входа откроется личный кабинет с AI-сводкой, настройкой сайтов и персональной лентой.
+          </p>
+          <div class="hero-actions">
+            <a class="secondary-button" href="/register.html">Регистрация</a>
+            <a class="secondary-button" href="/index.html">Вернуться в глобальную</a>
+          </div>
+        </section>
+
+        <section class="card auth-card">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Авторизация</p>
+              <h2 id="auth-panel-title">Авторизация</h2>
+            </div>
+            <p id="auth-panel-note" class="panel-note">Вход по логину или почте и паролю.</p>
+          </div>
+
+          <div id="auth-status" class="account-summary auth-status-box"></div>
+
+          <form id="auth-form" class="user-form auth-form">
+            <label>
+              <span>Логин или почта</span>
+              <input id="auth-identifier" type="text" maxlength="160" placeholder="Никнейм или you@example.com" required />
+            </label>
+            <label>
+              <span>Пароль</span>
+              <input id="auth-password" type="password" minlength="8" maxlength="160" placeholder="Минимум 8 символов" required />
+            </label>
+            <div class="form-actions">
+              <button id="auth-submit" class="primary-button" type="submit">Войти</button>
+              <span id="auth-message" class="form-message"></span>
+            </div>
+          </form>
+
+          <div class="auth-divider" aria-hidden="true">
+            <span>или</span>
+          </div>
+
+          <section class="oauth-panel" aria-labelledby="oauth-actions-title">
+            <div class="oauth-panel__head">
+              <p class="eyebrow">Сервисы</p>
+              <h3 id="oauth-actions-title">Войти через сервис</h3>
+            </div>
+            <div id="auth-oauth-actions" class="oauth-actions" role="group" aria-label="Авторизация через сервис"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

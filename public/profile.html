@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adaptive Web Monitor</title>
+    <script>
+      (() => {
+        const storedMode = localStorage.getItem('adaptive-web-monitor-theme') || 'auto';
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const resolvedTheme = storedMode === 'auto' ? (isDark ? 'dark' : 'light') : storedMode;
+        document.documentElement.dataset.themeMode = storedMode;
+        document.documentElement.dataset.theme = resolvedTheme;
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="profile">
+    <div class="page-shell">
+      <header class="topbar card">
+        <a class="brand-lockup" href="/profile.html" aria-label="Adaptive Web Monitor">
+          <span class="brand-badge">AWM</span>
+          <div class="brand-copy">
+            <p class="eyebrow">Adaptive Web Monitor</p>
+            <strong>Профиль</strong>
+            <span>Данные аккаунта, сетевые параметры и быстрое редактирование профиля.</span>
+          </div>
+        </a>
+
+        <nav class="header-nav" aria-label="Разделы сервиса">
+          <a class="nav-button" href="/index.html">Глобальная</a>
+          <a class="nav-button" href="/cabinet.html" data-cabinet-link>Личный кабинет</a>
+        </nav>
+
+        <div class="topbar-tools">
+          <div class="theme-dropdown" data-theme-dropdown>
+            <button type="button" class="theme-dropdown-button" data-theme-toggle aria-haspopup="true" aria-expanded="false">
+              <span data-theme-current>Авто</span>
+              <span class="theme-dropdown-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="theme-dropdown-menu" data-theme-menu hidden>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="auto">Авто</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="light">Светлая</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="dark">Тёмная</button>
+            </div>
+          </div>
+          <a class="profile-link is-active" href="/profile.html" data-profile-link aria-label="Профиль" title="Профиль">
+            <span id="profile-avatar" class="profile-avatar">П</span>
+          </a>
+        </div>
+      </header>
+
+      <header class="compact-topbar card" aria-label="Быстрая навигация">
+        <a class="brand-lockup brand-lockup--compact" href="/profile.html" aria-label="Adaptive Web Monitor">
+          <span class="brand-badge">AWM</span>
+          <div class="brand-copy">
+            <strong>Профиль</strong>
+          </div>
+        </a>
+
+        <nav class="header-nav" aria-label="Разделы сервиса">
+          <a class="nav-button" href="/index.html">Глобальная</a>
+          <a class="nav-button" href="/cabinet.html" data-cabinet-link>Личный кабинет</a>
+        </nav>
+
+        <div class="topbar-tools">
+          <div class="theme-dropdown" data-theme-dropdown>
+            <button
+              type="button"
+              class="theme-dropdown-button theme-dropdown-button--compact"
+              data-theme-toggle
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <span data-theme-current>Авто</span>
+              <span class="theme-dropdown-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="theme-dropdown-menu theme-dropdown-menu--compact" data-theme-menu hidden>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="auto">Авто</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="light">Светлая</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="dark">Тёмная</button>
+            </div>
+          </div>
+          <a class="profile-link is-active" href="/profile.html" data-profile-link aria-label="Профиль" title="Профиль">
+            <span class="profile-avatar">П</span>
+          </a>
+        </div>
+      </header>
+
+      <p id="profile-feedback" class="form-message profile-feedback" aria-live="polite"></p>
+      <div id="profile-identity" class="profile-identity"></div>
+    </div>
+
+    <div id="profile-editor-modal" class="modal-shell" hidden>
+      <div class="modal-card modal-card--profile card" role="dialog" aria-modal="true" aria-labelledby="profile-editor-modal-title">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Аккаунт</p>
+            <h2 id="profile-editor-modal-title">Редактировать профиль</h2>
+          </div>
+          <button type="button" class="modal-close-button" data-modal-close aria-label="Закрыть">&times;</button>
+        </div>
+
+        <form id="auth-form" class="user-form auth-form">
+          <label>
+            <span>Никнейм</span>
+            <input id="auth-nickname" type="text" maxlength="80" placeholder="Например, e1ko" />
+          </label>
+          <label>
+            <span>Имя</span>
+            <input id="auth-name" type="text" maxlength="80" placeholder="Например, Ivan Petrov" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input id="auth-email" type="email" maxlength="160" placeholder="you@example.com" required />
+          </label>
+          <div class="form-actions">
+            <button id="auth-submit" class="primary-button" type="submit">Сохранить профиль</button>
+            <span id="auth-message" class="form-message"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="logout-confirm-modal" class="modal-shell" hidden>
+      <div class="modal-card modal-card--confirm card" role="dialog" aria-modal="true" aria-labelledby="logout-confirm-title">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Аккаунт</p>
+            <h2 id="logout-confirm-title">Подтвердите выход</h2>
+          </div>
+          <button type="button" class="modal-close-button" data-modal-close aria-label="Закрыть">&times;</button>
+        </div>
+        <p class="modal-confirm-text">Вы действительно хотите выйти из личного кабинета?</p>
+        <div class="form-actions form-actions--confirm">
+          <button id="logout-button" class="danger-button" type="button">Выйти</button>
+          <button class="secondary-button" type="button" data-modal-close>Отмена</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

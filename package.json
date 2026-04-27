@@ -1,0 +1,11 @@
+{
+  "name": "adaptive-web-monitor",
+  "version": "1.0.0",
+  "description": "Diploma project: web service for monitoring availability and performance of web resources.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  }
+}

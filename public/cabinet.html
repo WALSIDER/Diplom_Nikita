@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adaptive Web Monitor</title>
+    <script>
+      (() => {
+        const storedMode = localStorage.getItem('adaptive-web-monitor-theme') || 'auto';
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const resolvedTheme = storedMode === 'auto' ? (isDark ? 'dark' : 'light') : storedMode;
+        document.documentElement.dataset.themeMode = storedMode;
+        document.documentElement.dataset.theme = resolvedTheme;
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="cabinet">
+    <div class="page-shell">
+      <header class="topbar card">
+        <a class="brand-lockup" href="/cabinet.html" aria-label="Adaptive Web Monitor">
+          <span class="brand-badge">AWM</span>
+          <div class="brand-copy">
+            <p class="eyebrow">Adaptive Web Monitor</p>
+            <strong>Личный кабинет</strong>
+            <span>Персональный мониторинг, AI-сводка и сайты пользователя.</span>
+          </div>
+        </a>
+
+        <nav class="header-nav" aria-label="Разделы сервиса">
+          <a class="nav-button" href="/index.html">Глобальная</a>
+          <a class="nav-button" href="/cabinet.html" data-cabinet-link aria-current="page">Личный кабинет</a>
+        </nav>
+
+        <div class="topbar-tools">
+          <div class="theme-dropdown" data-theme-dropdown>
+            <button type="button" class="theme-dropdown-button" data-theme-toggle aria-haspopup="true" aria-expanded="false">
+              <span data-theme-current>Авто</span>
+              <span class="theme-dropdown-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="theme-dropdown-menu" data-theme-menu hidden>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="auto">Авто</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="light">Светлая</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="dark">Тёмная</button>
+            </div>
+          </div>
+          <a class="profile-link" href="/profile.html" data-profile-link aria-label="Профиль" title="Профиль">
+            <span id="profile-avatar" class="profile-avatar">П</span>
+          </a>
+        </div>
+      </header>
+
+      <header class="compact-topbar card" aria-label="Быстрая навигация">
+        <a class="brand-lockup brand-lockup--compact" href="/cabinet.html" aria-label="Adaptive Web Monitor">
+          <span class="brand-badge">AWM</span>
+          <div class="brand-copy">
+            <strong>Личный кабинет</strong>
+          </div>
+        </a>
+
+        <nav class="header-nav" aria-label="Разделы сервиса">
+          <a class="nav-button" href="/index.html">Глобальная</a>
+          <a class="nav-button" href="/cabinet.html" data-cabinet-link aria-current="page">Личный кабинет</a>
+        </nav>
+
+        <div class="topbar-tools">
+          <div class="theme-dropdown" data-theme-dropdown>
+            <button type="button" class="theme-dropdown-button theme-dropdown-button--compact" data-theme-toggle aria-haspopup="true" aria-expanded="false">
+              <span data-theme-current>Авто</span>
+              <span class="theme-dropdown-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="theme-dropdown-menu theme-dropdown-menu--compact" data-theme-menu hidden>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="auto">Авто</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="light">Светлая</button>
+              <button type="button" class="theme-dropdown-option" data-theme-mode="dark">Тёмная</button>
+            </div>
+          </div>
+          <a class="profile-link" href="/profile.html" data-profile-link aria-label="Профиль" title="Профиль">
+            <span class="profile-avatar">П</span>
+          </a>
+        </div>
+      </header>
+
+      <section class="hero hero--cabinet card">
+        <div class="hero-main hero-main--cabinet">
+          <p class="eyebrow">Персональный мониторинг</p>
+          <h1 id="cabinet-name" class="cabinet-nameplate">Личный кабинет</h1>
+          <p class="hero-text hero-text--cabinet">
+            Здесь собраны ваши сайты, сводка по состоянию и AI-анализ личной ленты.
+          </p>
+          <div class="hero-badges hero-badges--cabinet">
+            <span>Персональные сайты</span>
+            <span>Статистика</span>
+            <span>AI-помощник</span>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <section class="hero-panel hero-panel--glass hero-panel--cabinet">
+            <div class="hero-cabinet-summary">
+              <p id="last-sync" class="profile-sync-note">Синхронизация...</p>
+              <div id="summary-grid" class="summary-grid summary-grid--compact profile-summary-grid"></div>
+            </div>
+
+            <div class="hero-cabinet-insight">
+              <div class="panel-head panel-head--compact">
+                <div>
+                  <p class="eyebrow">AI-помощник</p>
+                  <h3 id="portfolio-insight-title">AI-анализ вкладки</h3>
+                </div>
+              </div>
+              <p id="portfolio-insight-text" class="portfolio-insight-copy">
+                После загрузки AI-помощник покажет сводку по текущему режиму мониторинга.
+              </p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="sites-feed" class="sites-section">
+        <div class="section-head compact-head">
+          <div>
+            <p class="eyebrow">Ресурсы</p>
+            <div class="section-title-row">
+              <h2 id="sites-title">Сайты личного кабинета</h2>
+              <button type="button" class="primary-button primary-button--compact" data-modal-open="site-builder">Добавить сайт</button>
+            </div>
+          </div>
+          <div class="section-side">
+            <div class="section-tools">
+              <button type="button" class="secondary-button" data-modal-open="search">Поиск</button>
+              <button type="button" class="secondary-button" data-modal-open="filters">Фильтры</button>
+            </div>
+            <p id="sites-results-info" class="section-note">Загрузка...</p>
+          </div>
+        </div>
+        <div id="sites-grid" class="sites-grid"></div>
+      </section>
+    </div>
+
+    <div id="site-builder-modal" class="modal-shell" hidden>
+      <div class="modal-card modal-card--builder card" role="dialog" aria-modal="true" aria-labelledby="site-builder-modal-title">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Конфигурация</p>
+            <h2 id="site-builder-modal-title">Добавить сайт в ЛК</h2>
+          </div>
+          <button type="button" class="modal-close-button" data-modal-close aria-label="Закрыть">&times;</button>
+        </div>
+        <p id="site-owner-note" class="modal-note">Новый ресурс будет сохранен в личный кабинет.</p>
+
+        <form id="site-form" class="site-form">
+          <label>
+            <span>Название</span>
+            <input id="name" name="name" type="text" maxlength="120" placeholder="Например, Главный сайт" />
+          </label>
+
+          <label>
+            <span>URL</span>
+            <input id="url" name="url" type="text" required placeholder="https://example.com" />
+          </label>
+
+          <div class="form-grid">
+            <label>
+              <span>Профиль</span>
+              <select id="profile" name="profile"></select>
+            </label>
+            <label>
+              <span>Интервал, сек</span>
+              <input id="intervalSec" name="intervalSec" type="number" min="30" max="3600" required />
+            </label>
+            <label>
+              <span>Таймаут, мс</span>
+              <input id="timeoutMs" name="timeoutMs" type="number" min="1000" max="30000" required />
+            </label>
+            <label>
+              <span>Статус от</span>
+              <input id="expectedStatusMin" name="expectedStatusMin" type="number" min="100" max="599" value="200" />
+            </label>
+            <label>
+              <span>Статус до</span>
+              <input id="expectedStatusMax" name="expectedStatusMax" type="number" min="100" max="599" value="399" />
+            </label>
+          </div>
+
+          <label>
+            <span>Описание</span>
+            <textarea id="expectedBodyContains" name="expectedBodyContains" rows="3" placeholder="Например, главная страница сервиса"></textarea>
+          </label>
+
+          <div>
+            <span class="field-caption">Модули мониторинга</span>
+            <div id="modules" class="module-grid"></div>
+          </div>
+
+          <div class="form-actions">
+            <button id="submit-button" class="primary-button" type="submit">Сохранить в ЛК</button>
+            <span id="form-message" class="form-message"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="site-search-modal" class="modal-shell" hidden>
+      <div class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="site-search-modal-title">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Поиск</p>
+            <h2 id="site-search-modal-title">Поиск по ресурсам</h2>
+          </div>
+          <button type="button" class="modal-close-button" data-modal-close aria-label="Закрыть">&times;</button>
+        </div>
+        <form id="site-search-form" class="modal-form">
+          <label>
+            <span>Название или URL</span>
+            <input id="site-search-input" type="search" placeholder="Например, github.com" />
+          </label>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Применить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="site-filters-modal" class="modal-shell" hidden>
+      <div class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="site-filters-modal-title">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Фильтры</p>
+            <h2 id="site-filters-modal-title">Фильтры по ресурсам</h2>
+          </div>
+          <button type="button" class="modal-close-button" data-modal-close aria-label="Закрыть">&times;</button>
+        </div>
+        <form id="site-filters-form" class="modal-form">
+          <div class="filter-grid">
+            <label>
+              <span>Статус</span>
+              <select id="site-status-filter">
+                <option value="all">Все</option>
+                <option value="up">Норма</option>
+                <option value="problem">Проблемные</option>
+                <option value="degraded">Деградация</option>
+                <option value="down">Сбой</option>
+                <option value="paused">Пауза</option>
+              </select>
+            </label>
+
+            <label id="site-profile-filter-field" hidden>
+              <span>Профиль</span>
+              <select id="site-profile-filter">
+                <option value="all">Все профили</option>
+              </select>
+            </label>
+          </div>
+
+          <div>
+            <span class="field-caption">Модули мониторинга</span>
+            <div id="site-modules-filter" class="module-grid module-grid--filters"></div>
+          </div>
+
+          <div class="form-actions">
+            <button id="site-reset-filters" class="secondary-button" type="button">Сбросить фильтры</button>
+            <button class="primary-button" type="submit">Применить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
